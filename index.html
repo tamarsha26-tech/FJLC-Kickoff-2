@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Jaguars Leadership Camp | Summer 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #12284C;
+    --blue-deep: #0a1a33;
+    --gold: #AD8B19;
+    --yellow: #FFC629;
+    --white: #FFFFFF;
+    --off: #f5f5f7;
+    --gray: #86868b;
+    --dark: #1d1d1f;
+    --font: 'Inter', -apple-system, 'SF Pro Display', 'Segoe UI', sans-serif;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ─── Stage ─── */
+  .stage {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ─── Slides ─── */
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .slide.on { opacity: 1; pointer-events: auto; }
+
+  .wrap {
+    max-width: 980px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .wrap-left {
+    max-width: 980px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* ─── Apple-Inspired Typography ─── */
+  .hero {
+    font-size: clamp(56px, 8vw, 96px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -2px;
+  }
+
+  .headline {
+    font-size: clamp(40px, 5.5vw, 64px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+  }
+
+  .subhead {
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .eyebrow {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .body-lg {
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .caption {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .micro {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ─── Animation ─── */
+  .a {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .a.in { opacity: 1; transform: translateY(0); }
+
+  .a-s {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .a-s.in { opacity: 1; transform: scale(1); }
+
+  .a-f {
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .a-f.in { opacity: 1; }
+
+  /* ─── Card Grid (Apple Feature Grid) ─── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 980px;
+    margin-top: 48px;
+  }
+
+  .feature-card {
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+
+  .feature-card p {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* ─── Skill Tiles (Apple Spec Grid) ─── */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    width: 100%;
+    max-width: 980px;
+    margin-top: 48px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .spec-tile {
+    padding: 36px 24px;
+    text-align: center;
+  }
+
+  .spec-tile .spec-val {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+  }
+
+  .spec-tile .spec-label {
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ─── Timeline (Apple-Style Horizontal) ─── */
+  .timeline {
+    display: flex;
+    gap: 0;
+    width: 100%;
+    max-width: 980px;
+    margin-top: 48px;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 40px;
+    right: 40px;
+    height: 2px;
+    background: rgba(255,198,41,0.2);
+  }
+
+  .tl-node {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    padding-top: 56px;
+  }
+
+  .tl-dot {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 3px solid var(--yellow);
+    background: var(--blue);
+  }
+
+  .tl-node.highlight .tl-dot {
+    background: var(--yellow);
+    box-shadow: 0 0 20px rgba(255,198,41,0.4);
+  }
+
+  .tl-date {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .tl-label {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .tl-sub {
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  /* ─── Values Row ─── */
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 980px;
+    margin-top: 48px;
+  }
+
+  .value-item {
+    text-align: center;
+    padding: 24px 16px;
+  }
+
+  .value-word {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  .value-desc {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  /* ─── Quote ─── */
+  .quote-block {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .quote-text {
+    font-size: clamp(24px, 3.2vw, 36px);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.5;
+    letter-spacing: -0.5px;
+  }
+
+  /* ─── Workshop Grid ─── */
+  .ws-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 980px;
+    margin-top: 48px;
+  }
+
+  .ws-card {
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: left;
+  }
+
+  .ws-card .ws-cat {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .ws-card .ws-items {
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 400;
+  }
+
+  /* ─── Full Spec (System Prompt Slide) ─── */
+  .spec-full {
+    max-width: 980px;
+    columns: 2;
+    column-gap: 48px;
+    text-align: left;
+    margin-top: 40px;
+  }
+
+  .spec-full p {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+
+  /* ─── Navigation ─── */
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.04); z-index: 100; }
+  .progress-fill { height: 100%; background: var(--yellow); transition: width 0.5s ease; }
+
+  .dots {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; z-index: 100;
+    padding: 8px 16px; background: rgba(0,0,0,0.4); backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 100px; border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .dot.on { background: var(--yellow); width: 20px; border-radius: 3px; }
+
+  .counter {
+    position: fixed; bottom: 32px; right: 32px;
+    font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.15);
+    z-index: 100; font-family: var(--font); letter-spacing: 1px;
+  }
+
+  @media (max-width: 768px) {
+    .slide { padding: 48px 24px; }
+    .feature-grid, .ws-grid { grid-template-columns: 1fr; }
+    .spec-grid { grid-template-columns: 1fr 1fr; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .timeline { flex-direction: column; gap: 16px; }
+    .timeline::before { display: none; }
+    .tl-node { padding-top: 0; text-align: left; padding-left: 40px; }
+    .tl-dot { left: 0; top: 50%; transform: translateY(-50%); }
+    .spec-full { columns: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="progress-fill" id="pf"></div></div>
+
+<div class="stage">
+
+  <!-- ══════════ 0: HERO ══════════ -->
+  <div class="slide" style="background:linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);">
+    <div class="wrap">
+      <div class="a eyebrow" style="color:var(--gold);margin-bottom:32px;">South Texas College</div>
+      <div class="a hero" style="color:var(--white);">Future Jaguars</div>
+      <div class="a hero" style="color:var(--yellow);">Leadership Camp.</div>
+      <div class="a subhead" style="color:var(--gray);margin-top:24px;">Welcome to your first chapter.</div>
+    </div>
+  </div>
+
+  <!-- ══════════ 1: WELCOME STATEMENT ══════════ -->
+  <div class="slide" style="background:var(--blue);">
+    <div class="wrap">
+      <div class="a headline" style="color:var(--white);">You showed up.</div>
+      <div class="a headline" style="color:var(--yellow);margin-top:4px;">That already sets you apart.</div>
+    </div>
+  </div>
+
+  <!-- ══════════ 2: WHAT IS FJLC ══════════ -->
+  <div class="slide" style="background:var(--off);">
+    <div class="wrap">
+      <div class="a eyebrow" style="color:var(--gold);margin-bottom:24px;">What is FJLC</div>
+      <div class="a headline" style="color:var(--dark);">A free program to build</div>
+      <div class="a headline" style="color:var(--dark);">connections, confidence,</div>
+      <div class="a headline" style="color:var(--yellow);">and leadership.</div>
+      <div class="a body-lg" style="color:var(--gray);margin-top:24px;max-width:620px;">
+        Five weeks of workshops, mentorship, and experiences designed for first-time college students at STC.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 3: THREE PILLARS ══════════ -->
+  <div class="slide" style="background:var(--blue);">
+    <div class="wrap">
+      <div class="a eyebrow" style="color:var(--gold);margin-bottom:20px;">Built on three pillars</div>
+      <div class="a headline" style="color:var(--white);">Everything you'll experience.</div>
+
+      <div class="feature-grid">
+        <div class="feature-card a-s" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.06);">
+          <h3 style="color:var(--yellow);">Leadership Development</h3>
+          <p style="color:rgba(255,255,255,0.5);">Grounded in Kouzes & Posner's Five Practices of Exemplary Leadership</p>
+        </div>
+        <div class="feature-card a-s" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.06);">
+          <h3 style="color:var(--yellow);">Peer Connection</h3>
+          <p style="color:rgba(255,255,255,0.5);">Team activities that build real friendships before your first semester begins</p>
+        </div>
+        <div class="feature-card a-s" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.06);">
+          <h3 style="color:var(--yellow);">College Readiness</h3>
+          <p style="color:rgba(255,255,255,0.5);">Campus navigation, study strategies, and the resources you need to succeed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 4: SKILLS ══════════ -->
+  <div class="slide" style="background:var(--off);">
+    <div class="wrap">
+      <div class="a eyebrow" style="color:var(--gold);margin-bottom:20px;">What you'll walk away with</div>
+      <div class="a headline" style="color:var(--dark);">Four skills that change everything.</div>
+
+      <div class="spec-grid" style="margin-top:48px;">
+        <div class="spec-tile a-s" style="background:var(--blue);">
+          <div class="spec-val" style="color:var(--yellow);">&#128172;</div>
+          <div style="font-size:18px;font-weight:700;color:var(--white);margin:8px 0 4px;">Communication</div>
+          <div class="spec-label" style="color:rgba(255,255,255,0.4);">Speak with clarity</div>
+        </div>
+        <div class="spec-tile a-s" style="background:var(--blue);">
+          <div class="spec-val" style="color:var(--yellow);">&#129504;</div>
+          <div style="font-size:18px;font-weight:700;color:var(--white);margin:8px 0 4px;">Critical Thinking</div>
+          <div class="spec-label" style="color:rgba(255,255,255,0.4);">Solve real problems</div>
+        </div>
+        <div class="spec-tile a-s" style="background:var(--blue);">
+          <div class="spec-val" style="color:var(--yellow);">&#9889;</div>
+          <div style="font-size:18px;font-weight:700;color:var(--white);margin:8px 0 4px;">Decision Making</div>
+          <div class="spec-label" style="color:rgba(255,255,255,0.4);">Lead under pressure</div>
+        </div>
+        <div class="spec-tile a-s" style="background:var(--blue);">
+          <div class="spec-val" style="color:var(--yellow);">&#129730;</div>
+          <div style="font-size:18px;font-weight:700;color:var(--white);margin:8px 0 4px;">Teamwork</div>
+          <div class="spec-label" style="color:rgba(255,255,255,0.4);">Lift others up</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 5: CHAPTER MAP (Central) ══════════ -->
+  <div class="slide" style="background:var(--blue);">
+    <div class="wrap">
+      <div class="a eyebrow" style="color:var(--gold);margin-bottom:20px;">Your roadmap</div>
+      <div class="a headline" style="color:var(--white);margin-bottom:40px;">Here's what's ahead.</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;width:100%;">
+        <div class="a" style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;background:rgba(255,198,41,0.08);border:1px solid rgba(255,198,41,0.15);">
+          <span style="font-size:13px;font-weight:800;color:var(--yellow);min-width:24px;">01</span>
+          <span style="font-size:16px;font-weight:600;color:var(--white);">What is FJLC</span>
+        </div>
+        <div class="a" style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;background:rgba(255,198,41,0.08);border:1px solid rgba(255,198,41,0.15);">
+          <span style="font-size:13px;font-weight:800;color:var(--yellow);min-width:24px;">02</span>
+          <span style="font-size:16px;font-weight:600;color:var(--white);">Pillars & Skills</span>
+        </div>
+        <div class="a" style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
+          <span style="font-size:13px;font-weight:800;color:var(--gold);min-width:24px;">03</span>
+          <span style="font-size:16px;font-weight:500;color:rgba(255,255,255,0.6);">Your Schedule</span>
+        </div>
+        <div class="a" style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
+          <span style="font-size:13px;font-weight:800;color:var(--gold);min-width:24px;">04</span>
+          <span style="font-size:16px;font-weight:500;color:rgba(255,255,255,0.6);">Workshop Topics</span>
+        </div>
+        <div class="a" style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
+          <span style="font-size:13px;font-weight:800;color:var(--gold);min-width:24px;">05</span>
+          <span style="font-size:16px;font-weight:500;color:rgba(255,255,255,0.6);">Key Milestones</span>
+        </div>
+        <div class="a" style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
+          <span style="font-size:13px;font-weight:800;color:var(--gold);min-width:24px;">06</span>
+          <span style="font-size:16px;font-weight:500;color:rgba(255,255,255,0.6);">Our Values</span>
+        </div>
+        <div class="a" style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
+          <span style="font-size:13px;font-weight:800;color:var(--gold);min-width:24px;">07</span>
+          <span style="font-size:16px;font-weight:500;color:rgba(255,255,255,0.6);">Graduation</span>
+        </div>
+        <div class="a" style="display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
+          <span style="font-size:13px;font-weight:800;color:var(--gold);min-width:24px;">08</span>
+          <span style="font-size:16px;font-weight:500;color:rgba(255,255,255,0.6);">Let's Go</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 6: SCHEDULE ══════════ -->
+  <div class="slide" style="background:var(--off);">
+    <div class="wrap">
+      <div class="a eyebrow" style="color:var(--gold);margin-bottom:20px;">Your schedule</div>
+      <div class="a headline" style="color:var(--dark);">Tuesdays and Wednesdays.</div>
+      <div class="a headline" style="color:var(--gray);">1:00 to 4:00 PM.</div>
+
+      <div style="display:flex;gap:16px;margin-top:48px;">
+        <div class="a-s" style="padding:28px 36px;border-radius:16px;background:var(--blue);text-align:center;">
+          <div style="font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-bottom:6px;">EARLY DROP-OFF</div>
+          <div style="font-size:28px;font-weight:700;color:var(--white);">12:30 PM</div>
+        </div>
+        <div class="a-s" style="padding:28px 36px;border-radius:16px;background:var(--blue);text-align:center;">
+          <div style="font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-bottom:6px;">WORKSHOPS</div>
+          <div style="font-size:28px;font-weight:700;color:var(--yellow);">1:00 - 4:00 PM</div>
+        </div>
+        <div class="a-s" style="padding:28px 36px;border-radius:16px;background:var(--blue);text-align:center;">
+          <div style="font-size:13px;font-weight:700;color:var(--gold);letter-spacing:1px;margin-bottom:6px;">DURATION</div>
+          <div style="font-size:28px;font-weight:700;color:var(--white);">5 Weeks</div>
+        </div>
+      </div>
+
+      <div class="a micro" style="color:var(--gray);margin-top:32px;">
+        Three campuses: Pecan (H-126) &nbsp;&middot;&nbsp; Mid-Valley (F-154) &nbsp;&middot;&nbsp; Starr County (H-1.502)
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 7: WORKSHOP TOPICS ══════════ -->
+  <div class="slide" style="background:var(--blue);">
+    <div class="wrap">
+      <div class="a eyebrow" style="color:var(--gold);margin-bottom:20px;">8 workshops</div>
+      <div class="a headline" style="color:var(--white);">What we'll cover together.</div>
+
+      <div class="ws-grid">
+        <div class="ws-card a-s" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
+          <div class="ws-cat" style="color:var(--yellow);">Team Building</div>
+          <div class="ws-items" style="color:rgba(255,255,255,0.5);">
+            Group Communications<br>
+            Leadership Skills<br>
+            Engagement Sessions
+          </div>
+        </div>
+        <div class="ws-card a-s" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
+          <div class="ws-cat" style="color:var(--yellow);">Academic Success</div>
+          <div class="ws-items" style="color:rgba(255,255,255,0.5);">
+            Classroom & Study Habits<br>
+            Time Management<br>
+            Faculty Communication
+          </div>
+        </div>
+        <div class="ws-card a-s" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
+          <div class="ws-cat" style="color:var(--yellow);">Leadership & Career</div>
+          <div class="ws-items" style="color:rgba(255,255,255,0.5);">
+            Vision, Mission & Planning<br>
+            Building Trust<br>
+            Career & Financial Wellness
+          </div>
+        </div>
+      </div>
+
+      <div class="a micro" style="color:rgba(255,255,255,0.25);margin-top:28px;">
+        Expert presenters &nbsp;&middot;&nbsp; Open discussions &nbsp;&middot;&nbsp; Reflection activities
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 8: KEY MILESTONES ══════════ -->
+  <div class="slide" style="background:var(--blue);">
+    <div class="wrap">
+      <div class="a eyebrow" style="color:var(--gold);margin-bottom:20px;">Mark your calendar</div>
+      <div class="a headline" style="color:var(--white);margin-bottom:8px;">Key milestones.</div>
+
+      <div class="timeline">
+        <div class="tl-node highlight a-s">
+          <div class="tl-dot"></div>
+          <div class="tl-date" style="color:var(--yellow);">TODAY</div>
+          <div class="tl-label" style="color:var(--white);">Camp Begins</div>
+          <div class="tl-sub" style="color:rgba(255,255,255,0.35);">Day one starts now</div>
+        </div>
+        <div class="tl-node a-s">
+          <div class="tl-dot"></div>
+          <div class="tl-date" style="color:var(--gold);">JUL 14</div>
+          <div class="tl-label" style="color:var(--white);">Campus Tour</div>
+          <div class="tl-sub" style="color:rgba(255,255,255,0.35);">Know your campus</div>
+        </div>
+        <div class="tl-node a-s">
+          <div class="tl-dot"></div>
+          <div class="tl-date" style="color:var(--gold);">JUL 16</div>
+          <div class="tl-label" style="color:var(--white);">Service Learning</div>
+          <div class="tl-sub" style="color:rgba(255,255,255,0.35);">Give back day</div>
+        </div>
+        <div class="tl-node highlight a-s">
+          <div class="tl-dot"></div>
+          <div class="tl-date" style="color:var(--yellow);">JUL 22</div>
+          <div class="tl-label" style="color:var(--white);">Graduation</div>
+          <div class="tl-sub" style="color:rgba(255,255,255,0.35);">Celebrate your growth</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 9: VALUES ══════════ -->
+  <div class="slide" style="background:var(--off);">
+    <div class="wrap">
+      <div class="a eyebrow" style="color:var(--gold);margin-bottom:20px;">How we show up</div>
+      <div class="a headline" style="color:var(--dark);">Our values.</div>
+
+      <div class="values-grid">
+        <div class="value-item a-s">
+          <div class="value-word" style="color:var(--blue);">Respect</div>
+          <div class="value-desc" style="color:var(--gray);">Every voice matters here</div>
+        </div>
+        <div class="value-item a-s">
+          <div class="value-word" style="color:var(--blue);">Courage</div>
+          <div class="value-desc" style="color:var(--gray);">Step outside your comfort zone</div>
+        </div>
+        <div class="value-item a-s">
+          <div class="value-word" style="color:var(--blue);">Community</div>
+          <div class="value-desc" style="color:var(--gray);">We rise together</div>
+        </div>
+        <div class="value-item a-s">
+          <div class="value-word" style="color:var(--blue);">Growth</div>
+          <div class="value-desc" style="color:var(--gray);">Progress over perfection</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 10: GRADUATION REQUIREMENTS ══════════ -->
+  <div class="slide" style="background:var(--blue);">
+    <div class="wrap">
+      <div class="a eyebrow" style="color:var(--gold);margin-bottom:20px;">How you graduate</div>
+      <div class="a headline" style="color:var(--white);margin-bottom:40px;">Three simple commitments.</div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:560px;width:100%;">
+        <div class="a" style="display:flex;align-items:center;gap:20px;padding:20px 28px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
+          <span style="font-size:32px;font-weight:800;color:var(--yellow);min-width:44px;text-align:center;">8</span>
+          <div>
+            <div style="font-size:18px;font-weight:700;color:var(--white);">Attend all 8 workshops</div>
+            <div style="font-size:14px;color:rgba(255,255,255,0.4);margin-top:2px;">Show up every Tuesday and Wednesday</div>
+          </div>
+        </div>
+        <div class="a" style="display:flex;align-items:center;gap:20px;padding:20px 28px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
+          <span style="font-size:28px;min-width:44px;text-align:center;">&#9997;&#65039;</span>
+          <div>
+            <div style="font-size:18px;font-weight:700;color:var(--white);">Sign in at every session</div>
+            <div style="font-size:14px;color:rgba(255,255,255,0.4);margin-top:2px;">QR code or sign-in form at the door</div>
+          </div>
+        </div>
+        <div class="a" style="display:flex;align-items:center;gap:20px;padding:20px 28px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);">
+          <span style="font-size:28px;min-width:44px;text-align:center;">&#128170;</span>
+          <div>
+            <div style="font-size:18px;font-weight:700;color:var(--white);">Participate and engage</div>
+            <div style="font-size:14px;color:rgba(255,255,255,0.4);margin-top:2px;">Be present, contribute, grow</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="a micro" style="color:rgba(255,255,255,0.25);margin-top:32px;">
+        Graduation: July 22, 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 11: TESTIMONIAL ══════════ -->
+  <div class="slide" style="background:var(--off);">
+    <div class="wrap">
+      <div class="a-f" style="font-size:80px;font-weight:900;color:var(--yellow);opacity:0.15;font-family:Georgia,serif;line-height:0.6;margin-bottom:16px;">&ldquo;</div>
+      <div class="a quote-block">
+        <div class="quote-text" style="color:var(--dark);">
+          This camp changed how I see myself. I walked in nervous and left knowing I could lead. The people I met here became my support system through my entire first year.
+        </div>
+      </div>
+      <div class="a" style="width:60px;height:2px;background:var(--gold);margin:28px auto;border-radius:2px;"></div>
+      <div class="a caption" style="color:var(--blue);font-weight:700;">Future Jaguars Alumni</div>
+      <div class="a micro" style="color:var(--gray);margin-top:4px;">Class of 2025</div>
+    </div>
+  </div>
+
+  <!-- ══════════ 12: FULL OVERVIEW (System Prompt Slide) ══════════ -->
+  <div class="slide" style="background:var(--blue);">
+    <div class="wrap-left">
+      <div class="a eyebrow" style="color:var(--gold);margin-bottom:12px;">Complete Program Overview</div>
+      <div class="a headline" style="color:var(--white);margin-bottom:8px;">The full picture.</div>
+
+      <div class="a spec-full" style="color:rgba(255,255,255,0.75);">
+        <p><strong style="color:var(--yellow);">Program:</strong> The Future Jaguars Leadership Camp is a free co-curricular program for first-time college students at South Texas College. It helps incoming freshmen build peer connections, develop leadership skills, and gain confidence before their first semester.</p>
+
+        <p><strong style="color:var(--yellow);">Vision:</strong> Empower students to become ethical, innovative, and responsible leaders equipped with skills to open doors to higher education.</p>
+
+        <p><strong style="color:var(--yellow);">Mission:</strong> Foster leadership skills, ethical behavior, and inclusive community. Provide pathways to success, resources, and financial guidance through experiential learning opportunities.</p>
+
+        <p><strong style="color:var(--yellow);">Three Pillars:</strong> Leadership Development grounded in Kouzes & Posner's Five Practices model. Peer Connection through team activities that build friendships. College Readiness with campus navigation, resources, and study strategies.</p>
+
+        <p><strong style="color:var(--yellow);">Schedule:</strong> Tuesdays and Wednesdays, 1:00 PM to 4:00 PM. Early drop-off at 12:30 PM. Five weeks across three campuses: Pecan (H-126), Mid-Valley (F-154), Starr County (H-1.502).</p>
+
+        <p><strong style="color:var(--yellow);">Workshops:</strong> 8 sessions covering Team Building, Group Communications, Leadership Skills, Study Strategies, Classroom Habits, Time Management, Faculty Communication, Vision & Planning, Building Trust, and Career & Financial Wellness.</p>
+
+        <p><strong style="color:var(--yellow);">Key Dates:</strong> Campus Tour: July 14. Service Learning Day: July 16. Graduation: July 22, 2026.</p>
+
+        <p><strong style="color:var(--yellow);">Graduation:</strong> Attend all 8 workshops, sign in at each session, and participate fully. Graduation ceremony on July 22.</p>
+
+        <p><strong style="color:var(--yellow);">Values:</strong> Respect, Courage, Community, Growth.</p>
+
+        <p><strong style="color:var(--yellow);">Contact:</strong> Tyrone Marshall | 956-872-2624 | Student Activities & Events | southtexascollege.edu/life/student-leadership/</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 13: CLOSING ══════════ -->
+  <div class="slide" style="background:linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);">
+    <div class="wrap">
+      <div class="a hero" style="color:var(--white);">Show up.</div>
+      <div class="a hero" style="color:var(--yellow);">Speak up.</div>
+      <div class="a hero" style="color:var(--white);">Step up.</div>
+      <div class="a subhead" style="color:var(--gray);margin-top:32px;">Let's get started, Jaguars.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Nav -->
+<div class="dots" id="nd"></div>
+<div class="counter" id="sc"></div>
+
+<script>
+(function(){
+  const S = document.querySelectorAll('.slide');
+  const N = S.length;
+  let c = 0, st = 0;
+
+  const Q = [];
+  S.forEach((s, i) => {
+    Q[i] = Array.from(s.querySelectorAll('.a, .a-s, .a-f')).map(el => () => el.classList.add('in'));
+  });
+
+  function init() {
+    const nd = document.getElementById('nd');
+    for (let i = 0; i < N; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot';
+      d.onclick = () => go(i);
+      nd.appendChild(d);
+    }
+    go(0);
+  }
+
+  function ui() {
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', i === c));
+    document.getElementById('pf').style.width = (c / (N - 1) * 100) + '%';
+    document.getElementById('sc').textContent = String(c + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+  }
+
+  function go(i) {
+    if (i < 0 || i >= N) return;
+    S[c].classList.remove('on');
+    S[c].querySelectorAll('.a,.a-s,.a-f').forEach(e => e.classList.remove('in'));
+    c = i; st = 0;
+    S[c].classList.add('on');
+    ui();
+    const q = Q[c];
+    if (q[0]) setTimeout(() => { q[0](); st = 1; }, 120);
+    if (q[1]) setTimeout(() => { q[1](); st = 2; }, 300);
+  }
+
+  function next() {
+    const q = Q[c];
+    if (q && st < q.length) { q[st](); st++; }
+    else if (c < N - 1) go(c + 1);
+  }
+
+  function prev() { if (c > 0) go(c - 1); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  });
+
+  let tx = 0;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const d = tx - e.changedTouches[0].clientX;
+    if (Math.abs(d) > 50) { d > 0 ? next() : prev(); }
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>
